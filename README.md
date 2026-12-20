@@ -5,7 +5,7 @@
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A)](https://www.minecraft.net/)
 [![Loader](https://img.shields.io/badge/Loader-Fabric-DBB69B)](https://fabricmc.net/)
 [![License](https://img.shields.io/badge/License-GPL--3.0-blue)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-0.8.8-orange)]()
+[![Version](https://img.shields.io/badge/Version-0.8.9-orange)]()
 
 > [!WARNING]
 > **代码由 AI 生成，只有作者一个人测过。**
@@ -41,6 +41,17 @@
 
 **掉心境只看关系，不看尸体数量**：只有驯服的宠物、和你交易最多的村民、和你共处最久的玩家死亡才会真的让你难过。宰牛吃肉不掉心境。
 
+**难度跟着世界走**：模组的心智压力接在原版难度上，不用你手动换算。
+
+| 世界难度 | 发病速度 | 心境下滑 | 幻觉频率 |
+|---|---|---|---|
+| 和平 | **不再自然发病** | ×0.5 | **完全不出现** |
+| 简单 | ×0.7 | ×0.85 | ×0.7 |
+| 普通 | ×1 | ×1 | ×1 |
+| 困难 | ×1.35 | ×1.2 | ×1.35 |
+
+在和平难度下已经得的病不会消失，照常推进、照常能治，只是不会再添新病。想脱离世界难度自己定，改 `config/psyche.json` 里的 `difficultyMode`：`"world"`（默认跟随）、`"peaceful"`、`"easy"`、`"normal"`、`"hard"`。
+
 **病名是藏起来的**：HUD 和面板只显示「另有 N 项异常」。去医院做检查（心理访谈／脑电波／血液与影像，默认免费）才确诊，确诊后才进病历、才开得出对症的药。
 
 **药 · 手机**
@@ -73,7 +84,7 @@
 ## 安装
 
 1. 装 **Fabric Loader**（0.16+）与 **Fabric API**（0.92+）
-2. 把 `psyche-0.8.8.jar` 放进 `.minecraft/mods`
+2. 把 `psyche-0.8.9.jar` 放进 `.minecraft/mods`
 3. 需要 **Java 17**
 
 ## 操作
