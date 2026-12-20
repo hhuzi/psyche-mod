@@ -5,7 +5,7 @@
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A)](https://www.minecraft.net/)
 [![Loader](https://img.shields.io/badge/Loader-Fabric-DBB69B)](https://fabricmc.net/)
 [![License](https://img.shields.io/badge/License-GPL--3.0-blue)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-0.8.5-orange)]()
+[![Version](https://img.shields.io/badge/Version-0.8.6-orange)]()
 
 玩家、村民、动物、怪物共用同一套系统：会得病、会被创伤留下记忆、心境崩到底时会看见不该看见的东西。病名不会直接告诉你，要花钱做检查才能确诊；药能治病，也能把你毒翻。
 
@@ -64,7 +64,7 @@
 ## 安装
 
 1. 装 **Fabric Loader**（0.16+）与 **Fabric API**（0.92+）
-2. 把 `psyche-0.8.5.jar` 放进 `.minecraft/mods`
+2. 把 `psyche-0.8.6.jar` 放进 `.minecraft/mods`
 3. 需要 **Java 17**
 
 ## 操作
