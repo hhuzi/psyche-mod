@@ -1,0 +1,13 @@
+# 让 GitHub 的语言统计只反映真正手写的 Java 代码
+gradlew            text eol=lf
+gradlew.bat        text eol=crlf
+*.jar              binary
+*.png              binary
+
+# Gradle wrapper 是工具链自带产物，不计入语言统计
+gradle/wrapper/gradle-wrapper.jar  linguist-vendored
+gradle/wrapper/*                   linguist-vendored
+
+# 文档不算代码
+docs/*.md          linguist-documentation
+*.md               linguist-documentation
