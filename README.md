@@ -80,7 +80,6 @@ OP 命令：`/psyche list | get | diagnose | bonds | afflict | cure | set | emot
 
 - **不写 Java 加疾病**：见 [`docs/数据包格式.md`](docs/数据包格式.md)，放一个 JSON 进数据包就能生效
 - **第三方模组接入**：见 [`docs/开发API.md`](docs/开发API.md)，只依赖 `api/` 这一层
-- **整体设计**：见 [`docs/设计文档.md`](docs/设计文档.md)
 
 ```bash
 ./gradlew build      # 产物在 build/libs/

@@ -27,3 +27,7 @@ tools/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# ---- 内部文档（不公开） ----
+docs/internal/
+
