@@ -5,7 +5,7 @@
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A)](https://www.minecraft.net/)
 [![Loader](https://img.shields.io/badge/Loader-Fabric-DBB69B)](https://fabricmc.net/)
 [![License](https://img.shields.io/badge/License-GPL--3.0-blue)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-0.8.11-orange)]()
+[![Version](https://img.shields.io/badge/Version-0.8.12-orange)]()
 
 > [!WARNING]
 > **代码由 AI 生成，只有作者一个人测过。**
@@ -87,7 +87,7 @@
 ## 安装
 
 1. 装 **Fabric Loader**（0.16+）与 **Fabric API**（0.92+）
-2. 把 `psyche-0.8.11.jar` 放进 `.minecraft/mods`
+2. 把 `psyche-0.8.12.jar` 放进 `.minecraft/mods`
 3. 需要 **Java 17**
 
 ## 操作

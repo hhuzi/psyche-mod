@@ -63,6 +63,15 @@ public class DrugItem extends Item {
 			}
 		}
 
+		// 安眠药另有一条路：被入睡困难拽醒够次数，就算没有确诊也吃得下——
+		// 药效期内的效果是"不会再被拽醒"，不需要对应疾病也能生效。
+		boolean sleepRelief = "psyche:hypnotic".equals(Registries.ITEM.getId(this).toString())
+				&& PsycheConfig.get().sleepBlockUnlockCount > 0
+				&& state.getSleepBlockedCount() >= PsycheConfig.get().sleepBlockUnlockCount;
+		if (sleepRelief) {
+			effective = true;
+		}
+
 		if (effective) {
 			DrugManager.DrugInfo info = DrugManager.info(Registries.ITEM.getId(this));
 			long duration = info == null ? PsycheConfig.get().drugDurationTicks : info.durationTicks();
@@ -81,6 +90,9 @@ public class DrugItem extends Item {
 			if (alreadyActive && dose >= 2) {
 				player.sendMessage(Text.literal("药效还没过就又吞了一片——剂量叠到 " + dose + " 剂，副作用会明显加重。")
 						.formatted(Formatting.RED), true);
+			} else if (sleepRelief) {
+				player.sendMessage(Text.literal("药已服下，药效持续约 " + span + "。这段时间躺下就不会再被拽起来了。")
+						.formatted(Formatting.GREEN), true);
 			} else {
 				player.sendMessage(Text.literal("药已服下，药效持续约 " + span + "。").formatted(Formatting.GREEN), true);
 			}
