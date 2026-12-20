@@ -1,13 +1,15 @@
 # Psyche · 心境
 
-> 一个给《我的世界》**所有生物**加上精神健康与心理／精神疾病系统的 Fabric 模组。
+> 一个给《我的世界》加上精神健康与心理／精神疾病系统的 Fabric 模组。
 
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A)](https://www.minecraft.net/)
 [![Loader](https://img.shields.io/badge/Loader-Fabric-DBB69B)](https://fabricmc.net/)
 [![License](https://img.shields.io/badge/License-GPL--3.0-blue)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-0.8.6-orange)]()
+[![Version](https://img.shields.io/badge/Version-0.8.7-orange)]()
 
-玩家、村民、动物、怪物共用同一套系统：会得病、会被创伤留下记忆、心境崩到底时会看见不该看见的东西。病名不会直接告诉你，要花钱做检查才能确诊；药能治病，也能把你毒翻。
+会得病、会被创伤留下记忆、心境崩到底时会看见不该看见的东西。病名不会直接告诉你，要做检查才能确诊；药能治病，也能把你毒翻。
+
+默认只模拟**玩家**，村民和已驯服的宠物可选打开（`config/psyche.json`），野外的动物与怪物完全不参与运算——一次群刷几百只僵尸的场面不会拖慢 TPS。
 
 ---
 
@@ -64,7 +66,7 @@
 ## 安装
 
 1. 装 **Fabric Loader**（0.16+）与 **Fabric API**（0.92+）
-2. 把 `psyche-0.8.6.jar` 放进 `.minecraft/mods`
+2. 把 `psyche-0.8.7.jar` 放进 `.minecraft/mods`
 3. 需要 **Java 17**
 
 ## 操作

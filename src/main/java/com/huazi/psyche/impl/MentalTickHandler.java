@@ -41,16 +41,14 @@ public class MentalTickHandler implements ServerTickEvents.EndTick {
 				if (!(entity instanceof LivingEntity living) || !living.isAlive()) {
 					continue;
 				}
+				if (!AffectFilter.affects(living)) {
+					continue;
+				}
 				boolean player = living instanceof ServerPlayerEntity;
 
 				MentalState state = StateAccess.get(living);
-				if (state == null) {
-					if (!config.affectAllLivingEntities) {
-						continue;
-					}
-					if (!nearPlayer(world, living, config.simulationRadius)) {
-						continue;
-					}
+				if (state == null && !player && !nearPlayer(world, living, config.simulationRadius)) {
+					continue;
 				}
 				state = StateAccess.getOrCreate(living);
 				if (state == null) {

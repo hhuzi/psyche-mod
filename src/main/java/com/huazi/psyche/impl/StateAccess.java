@@ -38,8 +38,7 @@ public final class StateAccess {
 		if (existing != null) {
 			return existing;
 		}
-		boolean player = entity instanceof net.minecraft.server.network.ServerPlayerEntity;
-		if (!player && !PsycheConfig.get().affectAllLivingEntities) {
+		if (!AffectFilter.affects(entity)) {
 			return null;
 		}
 		data.markDirty();

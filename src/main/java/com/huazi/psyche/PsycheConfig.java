@@ -20,8 +20,12 @@ public class PsycheConfig {
 
 	// ---- 总开关 ----
 	public boolean enabled = true;
-	/** 是否让非玩家生物也会得病 */
-	public boolean affectAllLivingEntities = true;
+	/** 是否让所有生物都会得病（默认关：只模拟玩家，最省性能） */
+	public boolean affectAllLivingEntities = false;
+	/** 未开 affectAllLivingEntities 时，村民与流浪商人是否也参与模拟 */
+	public boolean affectVillagers = true;
+	/** 未开 affectAllLivingEntities 时，已驯服的宠物是否也参与模拟 */
+	public boolean affectTamedPets = true;
 	/** 是否允许自然发病（关闭后只能用命令手动上病） */
 	public boolean allowNewDiseases = true;
 	/** 模拟间隔（tick），最低 20 */

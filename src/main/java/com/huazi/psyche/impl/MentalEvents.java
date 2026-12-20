@@ -28,8 +28,7 @@ public final class MentalEvents {
 		if (!(entity.getWorld() instanceof ServerWorld world)) {
 			return true;
 		}
-		if (!PsycheConfig.get().affectAllLivingEntities
-				&& !(entity instanceof ServerPlayerEntity)) {
+		if (!AffectFilter.affects(entity)) {
 			return true;
 		}
 		MentalState state = StateAccess.getOrCreate(entity);
