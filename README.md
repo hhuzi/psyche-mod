@@ -5,7 +5,7 @@
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A)](https://www.minecraft.net/)
 [![Loader](https://img.shields.io/badge/Loader-Fabric-DBB69B)](https://fabricmc.net/)
 [![License](https://img.shields.io/badge/License-GPL--3.0-blue)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-0.8.10-orange)]()
+[![Version](https://img.shields.io/badge/Version-0.8.11-orange)]()
 
 > [!WARNING]
 > **代码由 AI 生成，只有作者一个人测过。**
@@ -41,6 +41,8 @@
 
 **掉心境只看关系，不看尸体数量**：只有驯服的宠物、和你交易最多的村民、和你共处最久的玩家死亡才会真的让你难过。宰牛吃肉不掉心境。
 
+**睡不着的门槛不该是「先确诊」**：入睡困难会把你从床上拽起来，但被拽醒累计 **3 次**（可配）之后，手机里就默认你确实睡不着——安眠药直接可买，不用等确诊失眠；吃药期间也不会再被拽下来。
+
 **难度跟着世界走**：模组的心智压力接在原版难度上，不用你手动换算。
 
 | 世界难度 | 发病速度 | 心境下滑 | 幻觉频率 |
@@ -68,6 +70,7 @@
 | 抗精神病药 | 30 | 1 个游戏日 |
 
 - **久病减价**：对应病拖过 3 / 6 / 10 个游戏日，药价打 8 / 6.5 / 5 折，防止「治不好 + 买不起」的死锁
+- **安眠药另有一条路**：被入睡困难拽醒够 3 次就直接开得出来，不必先确诊失眠；其余五种药仍要先确诊才开得出
 - **副作用是低概率体质反应**，常规剂量大多数时候没事；**短时间内连吃** 才会叠剂量，副作用概率 ×6 / ×15，并且**中毒**（反胃 + 视野发绿 + 持续掉心境）
 - 面板状态栏会列出**正在服用**的药、剂数与剩余药效，避免误吞
 
@@ -84,7 +87,7 @@
 ## 安装
 
 1. 装 **Fabric Loader**（0.16+）与 **Fabric API**（0.92+）
-2. 把 `psyche-0.8.10.jar` 放进 `.minecraft/mods`
+2. 把 `psyche-0.8.11.jar` 放进 `.minecraft/mods`
 3. 需要 **Java 17**
 
 ## 操作

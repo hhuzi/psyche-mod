@@ -161,10 +161,19 @@ public final class BuiltinTypes {
 					ctx.i("count", 4), 0.3, 0.4, 0.3, 0.01);
 		});
 
-		// 入睡困难
+		// 入睡困难：药效期内不拽人；每真被拽下来一次就记一笔，次数够了安眠药才开得出
 		symptom("sleep_block", ctx -> {
-			if (ctx.getEntity() instanceof ServerPlayerEntity player && player.isSleeping()) {
+			if (!(ctx.getEntity() instanceof ServerPlayerEntity player)) {
+				return;
+			}
+			// 安眠药在效期内免疫：这药存在的意义就是让你睡下去
+			if (ctx.getState().getDrugTicks().containsKey("psyche:hypnotic")) {
+				return;
+			}
+			if (player.isSleeping()) {
 				player.wakeUp();
+				ctx.getState().addSleepBlocked();
+				StateAccess.markDirty(player);
 			}
 		});
 

@@ -47,6 +47,11 @@ public class MentalState {
 	 * 而不是塞进会衰减的 flags。
 	 */
 	private int deathCount;
+	/**
+	 * 被「入睡困难」从床上拽下来的累计次数。不衰减、随存档保存。
+	 * 攒够配置里的阈值，手机就认为这人确实睡不着——安眠药不用确诊也能买。
+	 */
+	private int sleepBlockedCount;
 	/** 手机里的绿宝石余额；-1 表示"还没初始化"，由手机服务按配置发放初始资金 */
 	private int emeralds = -1;
 	/** 是否已经发过手机（首次进入时送一部） */
@@ -219,6 +224,20 @@ public class MentalState {
 		deathCount = Math.max(0, value);
 	}
 
+	// ---------------------------------------------------------------- 入睡困难计数
+
+	public int getSleepBlockedCount() {
+		return sleepBlockedCount;
+	}
+
+	public void addSleepBlocked() {
+		sleepBlockedCount++;
+	}
+
+	public void setSleepBlockedCount(int value) {
+		sleepBlockedCount = Math.max(0, value);
+	}
+
 	// ---------------------------------------------------------------- 手机 / 钱包
 
 	public int getEmeralds() {
@@ -352,6 +371,7 @@ public class MentalState {
 		nbt.putFloat("mentalHealth", mentalHealth);
 		nbt.putLong("ageTicks", ageTicks);
 		nbt.putInt("deathCount", deathCount);
+		nbt.putInt("sleepBlockedCount", sleepBlockedCount);
 		nbt.putInt("emeralds", emeralds);
 		nbt.putBoolean("phoneGiven", phoneGiven);
 
@@ -405,6 +425,7 @@ public class MentalState {
 		state.mentalHealth = clamp(nbt.getFloat("mentalHealth"), 0.0f, MAX);
 		state.ageTicks = nbt.getLong("ageTicks");
 		state.deathCount = nbt.contains("deathCount") ? nbt.getInt("deathCount") : 0;
+		state.sleepBlockedCount = nbt.contains("sleepBlockedCount") ? nbt.getInt("sleepBlockedCount") : 0;
 		state.emeralds = nbt.contains("emeralds") ? nbt.getInt("emeralds") : -1;
 		state.phoneGiven = nbt.getBoolean("phoneGiven");
 

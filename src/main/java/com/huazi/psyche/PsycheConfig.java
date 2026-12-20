@@ -128,6 +128,11 @@ public class PsycheConfig {
 	public int examImagingCost = 280;
 	/** 一枚绿宝石能充多少钱 */
 	public int emeraldToMoney = 20;
+	/**
+	 * 被「入睡困难」从床上拽醒累计多少次后，安眠药不用确诊也能买。
+	 * 设成 0 或负数表示永远要确诊才行。
+	 */
+	public int sleepBlockUnlockCount = 3;
 
 	// ---- 显示 ----
 	public boolean hudEnabled = true;

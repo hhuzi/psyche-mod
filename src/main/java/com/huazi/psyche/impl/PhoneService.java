@@ -120,8 +120,15 @@ public final class PhoneService {
 				continue;
 			}
 			DrugManager.DrugInfo info = entry.getValue();
-			boolean unlocked = hasDetectedDiseaseTreatedBy(state, drugId);
-			drugs.add(new DrugRow(drugId.toString(), info.displayName(), info.description(),
+			boolean hypnotic = "psyche:hypnotic".equals(drugId.toString());
+			boolean unlocked = canBuy(state, drugId);
+			// 还没解锁时在说明里写清差几次，免得玩家对着"未确诊"发呆
+			int need = com.huazi.psyche.PsycheConfig.get().sleepBlockUnlockCount;
+			String description = info.description();
+			if (hypnotic && !unlocked && need > 0) {
+				description = description + "（被入睡困难拽醒 " + state.getSleepBlockedCount() + "/" + need + " 次后可买）";
+			}
+			drugs.add(new DrugRow(drugId.toString(), info.displayName(), description,
 					priceFor(state, drugId), unlocked));
 		}
 
@@ -221,8 +228,16 @@ public final class PhoneService {
 			return;
 		}
 		Item item = Registries.ITEM.get(id);
-		if (!hasDetectedDiseaseTreatedBy(state, id)) {
-			player.sendMessage(Text.literal("没有对应的确诊病例，开不出这种药。").formatted(Formatting.RED), true);
+		if (!canBuy(state, id)) {
+			if ("psyche:hypnotic".equals(id.toString())) {
+				int need = com.huazi.psyche.PsycheConfig.get().sleepBlockUnlockCount;
+				player.sendMessage(Text.literal(need <= 0
+						? "没有对应的确诊病例，开不出这种药。"
+						: "先被入睡困难拽醒 " + need + " 次，或者确诊失眠，才开得出安眠药。")
+						.formatted(Formatting.RED), true);
+			} else {
+				player.sendMessage(Text.literal("没有对应的确诊病例，开不出这种药。").formatted(Formatting.RED), true);
+			}
 			return;
 		}
 		int price = priceFor(state, id);
@@ -298,6 +313,21 @@ public final class PhoneService {
 			}
 		}
 		return false;
+	}
+
+	/**
+	 * 某瓶药现在能不能买：确诊了对应疾病，或者——只有安眠药适用——
+	 * 已经被「入睡困难」拽醒够配置的次数（默认 3 次）。
+	 */
+	private static boolean canBuy(MentalState state, Identifier itemId) {
+		if (hasDetectedDiseaseTreatedBy(state, itemId)) {
+			return true;
+		}
+		if (!"psyche:hypnotic".equals(itemId.toString())) {
+			return false;
+		}
+		int need = com.huazi.psyche.PsycheConfig.get().sleepBlockUnlockCount;
+		return need > 0 && state.getSleepBlockedCount() >= need;
 	}
 
 	/** 给药店界面用：某个病用哪几种药（未来的"处方建议"可以接这里） */
