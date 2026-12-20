@@ -1,0 +1,40 @@
+{
+	"category": "psychiatric",
+	"display_name": "psyche.disease.delusional_disorder",
+	"description": "六大类严重精神障碍之一（偏执性精神病）。核心是一个固定、系统、不被现实纠正的信念——总觉得有人盯着你、算计你。除这一点外思维可以很清楚，所以特别难被劝回来。需要药物。",
+	"trigger_mode": "any",
+	"color": 8011696,
+	"exam": "imaging",
+	"triggers": [
+		{ "type": "psyche:mental_health_below", "value": 30, "ticks": 2400 },
+		{ "type": "psyche:flag", "key": "damage_taken", "value": 6.0, "ticks": 0 }
+	],
+	"stages": [
+		{
+			"min_ticks": 24000,
+			"mental_drift_per_day": -5.0,
+			"severity_drift_per_day": 2.5,
+			"symptoms": [
+				{ "type": "psyche:message", "text": "psyche.symptom.delusional.watched", "chance": 0.012 },
+				{ "type": "psyche:sound", "sound": "minecraft:ambient.cave", "volume": 0.4, "pitch": 0.9, "chance": 0.01 }
+			]
+		},
+		{
+			"min_ticks": 48000,
+			"mental_drift_per_day": -8.0,
+			"severity_drift_per_day": 3.5,
+			"symptoms": [
+				{ "type": "psyche:message", "text": "psyche.symptom.delusional.conspiracy", "chance": 0.014 },
+				{ "type": "psyche:sound", "sound": "minecraft:entity.enderman.stare", "volume": 0.35, "pitch": 0.8, "chance": 0.01 },
+				{ "type": "psyche:particle", "particle": "minecraft:smoke", "count": 4, "chance": 0.02 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:slowness", "duration": 300, "amplifier": 0, "chance": 0.012 }
+			]
+		}
+	],
+	"treatments": [
+		{ "type": "psyche:item_use", "item": "psyche:antipsychotic", "amount_per_day": 1.4 },
+		{ "type": "psyche:companion", "amount_per_day": 0.5, "radius": 10.0 },
+		{ "type": "psyche:light", "amount_per_day": 0.5, "min_light": 12 },
+		{ "type": "psyche:time", "amount_per_day": 0.15 }
+	]
+}

@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "com.huazi.psyche.mixin",
+	"compatibilityLevel": "JAVA_17",
+	"mixins": [
+		"TradeOutputSlotMixin"
+	],
+	"client": [
+		"GameRendererAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"refmap": "psyche-refmap.json"
+}

@@ -1,0 +1,29 @@
+# ---- Gradle / 构建产物 ----
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+out/
+run/
+*.log
+
+# ---- IDE ----
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+*.launch
+
+# ---- 本地环境 ----
+.env
+*.local
+tools/
+
+# ---- 系统垃圾 ----
+.DS_Store
+Thumbs.db
+desktop.ini

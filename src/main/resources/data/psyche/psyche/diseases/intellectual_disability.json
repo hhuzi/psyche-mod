@@ -1,0 +1,38 @@
+{
+	"category": "psychiatric",
+	"display_name": "psyche.disease.intellectual_disability",
+	"description": "六大类严重精神障碍之一（精神发育迟滞伴发精神障碍）。幼年个体在长期饥饿、重伤等恶劣条件下成长，发育受损，之后学习与适应能力都偏低，并容易继发情绪行为问题。慢性、不可完全痊愈，只能靠良好环境减轻。",
+	"trigger_mode": "all",
+	"color": 9067992,
+	"exam": "imaging",
+	"chronic": true,
+	"triggers": [
+		{ "type": "psyche:baby", "ticks": 0 },
+		{ "type": "psyche:health_below", "value": 0.35, "ticks": 600 }
+	],
+	"stages": [
+		{
+			"min_ticks": 24000,
+			"mental_drift_per_day": -1.5,
+			"severity_drift_per_day": 0.4,
+			"symptoms": [
+				{ "type": "psyche:status_effect", "effect": "minecraft:slowness", "duration": 600, "amplifier": 1, "chance": 0.01 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:mining_fatigue", "duration": 600, "amplifier": 0, "chance": 0.008 }
+			]
+		},
+		{
+			"min_ticks": 96000,
+			"mental_drift_per_day": -2.5,
+			"severity_drift_per_day": 0.5,
+			"symptoms": [
+				{ "type": "psyche:status_effect", "effect": "minecraft:slowness", "duration": 600, "amplifier": 1, "chance": 0.012 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:weakness", "duration": 500, "amplifier": 0, "chance": 0.01 }
+			]
+		}
+	],
+	"treatments": [
+		{ "type": "psyche:light", "amount_per_day": 0.3, "min_light": 12 },
+		{ "type": "psyche:companion", "amount_per_day": 0.4, "radius": 10.0 },
+		{ "type": "psyche:time", "amount_per_day": 0.2 }
+	]
+}

@@ -1,0 +1,41 @@
+{
+	"category": "psychiatric",
+	"display_name": "psyche.disease.schizoaffective_disorder",
+	"description": "六大类严重精神障碍之一。精神分裂症的症状与心境发作（抑郁或躁狂）同时存在、彼此纠缠，比单一疾病更难缓解。必须精神分裂症在先、心境症状叠加在后才会出现。",
+	"trigger_mode": "all",
+	"color": 10771424,
+	"exam": "imaging",
+	"triggers": [
+		{ "type": "psyche:has_disease", "disease": "psyche:schizophrenia", "ticks": 1200 },
+		{ "type": "psyche:emotion_sustained", "emotion": "sadness", "value": 55, "ticks": 1800 }
+	],
+	"stages": [
+		{
+			"min_ticks": 24000,
+			"mental_drift_per_day": -8.0,
+			"severity_drift_per_day": 3.0,
+			"symptoms": [
+				{ "type": "psyche:message", "text": "psyche.symptom.schizoaffective.mixed", "chance": 0.012 },
+				{ "type": "psyche:sound", "sound": "minecraft:entity.enderman.stare", "volume": 0.35, "pitch": 0.9, "chance": 0.01 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:slowness", "duration": 400, "amplifier": 0, "chance": 0.012 }
+			]
+		},
+		{
+			"min_ticks": 60000,
+			"mental_drift_per_day": -11.0,
+			"severity_drift_per_day": 4.0,
+			"symptoms": [
+				{ "type": "psyche:message", "text": "psyche.symptom.schizoaffective.desperate", "chance": 0.014 },
+				{ "type": "psyche:particle", "particle": "minecraft:soul", "count": 5, "chance": 0.02 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:weakness", "duration": 500, "amplifier": 1, "chance": 0.012 },
+				{ "type": "psyche:sleep_block", "chance": 0.01 }
+			]
+		}
+	],
+	"treatments": [
+		{ "type": "psyche:item_use", "item": "psyche:antipsychotic", "amount_per_day": 1.8 },
+		{ "type": "psyche:item_use", "item": "psyche:mood_stabilizer", "amount_per_day": 1.0 },
+		{ "type": "psyche:sleep", "amount_per_day": 0.6 },
+		{ "type": "psyche:time", "amount_per_day": 0.15 }
+	]
+}

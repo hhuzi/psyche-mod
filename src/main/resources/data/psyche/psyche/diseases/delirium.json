@@ -1,0 +1,43 @@
+{
+	"category": "psychiatric",
+	"display_name": "psyche.disease.delirium",
+	"description": "由中毒、失血、重伤等躯体因素引起的急性意识障碍。器质性疾病：只靠心情好是治不好的，必须清掉躯体病因或用药物。",
+	"trigger_mode": "any",
+	"color": 10235199,
+	"chronic": false,
+	"triggers": [
+		{ "type": "psyche:has_effect", "effect": "minecraft:poison", "ticks": 200 },
+		{ "type": "psyche:health_below", "value": 0.25, "ticks": 200 },
+		{ "type": "psyche:flag", "key": "damage_taken", "value": 4.0, "ticks": 0 }
+	],
+	"stages": [
+		{
+			"min_ticks": 12000,
+			"mental_drift_per_day": -12.0,
+			"severity_drift_per_day": 10.0,
+			"symptoms": [
+				{ "type": "psyche:message", "text": "psyche.symptom.delirium.confused", "chance": 0.02 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:weakness", "duration": 400, "amplifier": 0, "chance": 0.02 },
+				{ "type": "psyche:sound", "sound": "minecraft:ambient.cave", "volume": 0.6, "pitch": 0.6, "chance": 0.02 }
+			]
+		},
+		{
+			"min_ticks": 18000,
+			"mental_drift_per_day": -16.0,
+			"severity_drift_per_day": 12.0,
+			"symptoms": [
+				{ "type": "psyche:message", "text": "psyche.symptom.delirium.shadow", "chance": 0.02 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:blindness", "duration": 100, "amplifier": 0, "chance": 0.01 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:weakness", "duration": 500, "amplifier": 1, "chance": 0.02 },
+				{ "type": "psyche:particle", "particle": "minecraft:soul", "count": 6, "chance": 0.03 },
+				{ "type": "psyche:sound", "sound": "minecraft:entity.warden.heartbeat", "volume": 0.35, "pitch": 1.0, "chance": 0.015 }
+			]
+		}
+	],
+	"treatments": [
+		{ "type": "psyche:item_use", "item": "psyche:anticonvulsant", "amount_per_day": 2.0 },
+		{ "type": "psyche:item_use", "item": "psyche:antipsychotic", "amount_per_day": 2.5 },
+		{ "type": "psyche:light", "amount_per_day": 1.0, "min_light": 12 },
+		{ "type": "psyche:time", "amount_per_day": 0.3 }
+	]
+}

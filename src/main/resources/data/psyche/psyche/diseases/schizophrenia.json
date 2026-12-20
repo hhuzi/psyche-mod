@@ -1,0 +1,56 @@
+{
+	"category": "psychiatric",
+	"display_name": "psyche.disease.schizophrenia",
+	"description": "六大类严重精神障碍之一。在长期精神健康低下与反复死亡的双重消耗下出现，表现为幻听、思维紊乱与情感淡漠。器质性：必须靠药物压住，单靠心情好不会好。",
+	"trigger_mode": "all",
+	"color": 9326040,
+	"triggers": [
+		{ "type": "psyche:mental_health_below", "value": 40, "ticks": 3600 },
+		{ "type": "psyche:death_count", "value": 3, "ticks": 0 }
+	],
+	"stages": [
+		{
+			"min_ticks": 24000,
+			"mental_drift_per_day": -6.0,
+			"severity_drift_per_day": 2.5,
+			"symptoms": [
+				{ "type": "psyche:message", "text": "psyche.symptom.schizophrenia.prodrome", "chance": 0.01 },
+				{ "type": "psyche:sound", "sound": "minecraft:ambient.cave", "volume": 0.45, "pitch": 0.7, "chance": 0.012 },
+				{ "type": "psyche:particle", "particle": "minecraft:smoke", "count": 3, "chance": 0.015 }
+			]
+		},
+		{
+			"min_ticks": 36000,
+			"mental_drift_per_day": -10.0,
+			"severity_drift_per_day": 4.0,
+			"symptoms": [
+				{ "type": "psyche:message", "text": "psyche.symptom.schizophrenia.voices", "chance": 0.014 },
+				{ "type": "psyche:sound", "sound": "minecraft:entity.enderman.stare", "volume": 0.4, "pitch": 1.2, "chance": 0.01 },
+				{ "type": "psyche:particle", "particle": "minecraft:soul", "count": 5, "chance": 0.02 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:weakness", "duration": 400, "amplifier": 0, "chance": 0.012 },
+				{ "type": "psyche:sleep_block", "chance": 0.008 }
+			]
+		},
+		{
+			"min_ticks": 120000,
+			"mental_drift_per_day": -4.0,
+			"severity_drift_per_day": 1.5,
+			"symptoms": [
+				{ "type": "psyche:message", "text": "psyche.symptom.schizophrenia.flat", "chance": 0.012 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:slowness", "duration": 500, "amplifier": 0, "chance": 0.012 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:mining_fatigue", "duration": 600, "amplifier": 0, "chance": 0.01 }
+			]
+		}
+	],
+	"treatments": [
+		{ "type": "psyche:item_use", "item": "psyche:antipsychotic", "amount_per_day": 1.6 },
+		{ "type": "psyche:item_use", "item": "psyche:mood_stabilizer", "amount_per_day": 0.9 },
+		{ "type": "psyche:sleep", "amount_per_day": 0.5 },
+		{ "type": "psyche:light", "amount_per_day": 0.4, "min_light": 12 },
+		{ "type": "psyche:time", "amount_per_day": 0.15 }
+	],
+	"comorbidities": {
+		"psyche:insomnia_disorder": 0.35,
+		"psyche:delusional_disorder": 0.3
+	}
+}

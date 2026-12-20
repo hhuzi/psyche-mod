@@ -1,0 +1,41 @@
+{
+	"category": "psychiatric",
+	"display_name": "psyche.disease.epileptic_psychosis",
+	"description": "六大类严重精神障碍之一（癫痫所致精神障碍）。反复的头部外伤与昏迷史留下的器质性后果，表现为短暂意识中断、发作后混乱与情绪失控。清掉躯体病因 + 药物才有效。",
+	"trigger_mode": "any",
+	"color": 7038936,
+	"triggers": [
+		{ "type": "psyche:flag", "key": "trauma:fall", "value": 2.0, "ticks": 0 },
+		{ "type": "psyche:flag", "key": "trauma:inWall", "value": 1.0, "ticks": 0 },
+		{ "type": "psyche:flag", "key": "damage_taken", "value": 5.0, "ticks": 0 }
+	],
+	"stages": [
+		{
+			"min_ticks": 24000,
+			"mental_drift_per_day": -6.0,
+			"severity_drift_per_day": 3.0,
+			"symptoms": [
+				{ "type": "psyche:message", "text": "psyche.symptom.epileptic.aura", "chance": 0.01 },
+				{ "type": "psyche:sound", "sound": "minecraft:block.amethyst_block.chime", "volume": 0.4, "pitch": 0.6, "chance": 0.008 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:slowness", "duration": 300, "amplifier": 0, "chance": 0.01 }
+			]
+		},
+		{
+			"min_ticks": 48000,
+			"mental_drift_per_day": -9.0,
+			"severity_drift_per_day": 4.0,
+			"symptoms": [
+				{ "type": "psyche:status_effect", "effect": "minecraft:blindness", "duration": 80, "amplifier": 0, "chance": 0.008 },
+				{ "type": "psyche:message", "text": "psyche.symptom.epileptic.postictal", "chance": 0.012 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:weakness", "duration": 500, "amplifier": 0, "chance": 0.012 },
+				{ "type": "psyche:sound", "sound": "minecraft:entity.warden.heartbeat", "volume": 0.3, "pitch": 0.8, "chance": 0.01 }
+			]
+		}
+	],
+	"treatments": [
+		{ "type": "psyche:item_use", "item": "psyche:anticonvulsant", "amount_per_day": 2.5 },
+		{ "type": "psyche:item_use", "item": "psyche:antipsychotic", "amount_per_day": 0.9 },
+		{ "type": "psyche:light", "amount_per_day": 0.6, "min_light": 12 },
+		{ "type": "psyche:time", "amount_per_day": 0.2 }
+	]
+}

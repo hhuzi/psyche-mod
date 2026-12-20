@@ -1,0 +1,55 @@
+{
+	"category": "psychiatric",
+	"display_name": "psyche.disease.bipolar_disorder",
+	"description": "六大类严重精神障碍之一。情绪在低谷与高峰之间来回摆：抑郁相提不起劲，躁狂相睡不着、什么都想做，两极交替后进入混合相。器质性：需要心境稳定类药物。",
+	"trigger_mode": "any",
+	"color": 11557848,
+	"exam": "imaging",
+	"triggers": [
+		{ "type": "psyche:emotion_sustained", "emotion": "sadness", "value": 60, "ticks": 1800 },
+		{ "type": "psyche:emotion_sustained", "emotion": "joy", "value": 75, "ticks": 1800 },
+		{ "type": "psyche:mental_health_below", "value": 35, "ticks": 2400 }
+	],
+	"stages": [
+		{
+			"min_ticks": 24000,
+			"mental_drift_per_day": -7.0,
+			"severity_drift_per_day": 3.0,
+			"symptoms": [
+				{ "type": "psyche:message", "text": "psyche.symptom.bipolar.depressed", "chance": 0.012 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:slowness", "duration": 400, "amplifier": 0, "chance": 0.012 }
+			]
+		},
+		{
+			"min_ticks": 36000,
+			"mental_drift_per_day": 1.5,
+			"severity_drift_per_day": 2.0,
+			"symptoms": [
+				{ "type": "psyche:message", "text": "psyche.symptom.bipolar.manic", "chance": 0.012 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:speed", "duration": 300, "amplifier": 0, "chance": 0.012 },
+				{ "type": "psyche:particle", "particle": "minecraft:happy_villager", "count": 4, "chance": 0.02 },
+				{ "type": "psyche:sleep_block", "chance": 0.01 }
+			]
+		},
+		{
+			"min_ticks": 72000,
+			"mental_drift_per_day": -9.0,
+			"severity_drift_per_day": 3.5,
+			"symptoms": [
+				{ "type": "psyche:message", "text": "psyche.symptom.bipolar.mixed", "chance": 0.012 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:slowness", "duration": 400, "amplifier": 1, "chance": 0.01 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:weakness", "duration": 400, "amplifier": 0, "chance": 0.012 },
+				{ "type": "psyche:sleep_block", "chance": 0.01 }
+			]
+		}
+	],
+	"treatments": [
+		{ "type": "psyche:item_use", "item": "psyche:mood_stabilizer", "amount_per_day": 2.0 },
+		{ "type": "psyche:sleep", "amount_per_day": 1.2 },
+		{ "type": "psyche:companion", "amount_per_day": 0.4, "radius": 12.0 },
+		{ "type": "psyche:time", "amount_per_day": 0.15 }
+	],
+	"comorbidities": {
+		"psyche:insomnia_disorder": 0.3
+	}
+}

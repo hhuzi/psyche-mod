@@ -1,0 +1,41 @@
+{
+	"category": "psychological",
+	"display_name": "psyche.disease.acute_stress_reaction",
+	"description": "失去有关系的存在——驯服的宠物、常来往的村民、一路同行的玩家——之后出现的急性应激状态。通常会自己缓过来，但头几天很难熬。",
+	"trigger_mode": "any",
+	"color": 10781156,
+	"triggers": [
+		{ "type": "psyche:flag", "key": "nearby_death", "value": 1.0, "ticks": 0 }
+	],
+	"stages": [
+		{
+			"min_ticks": 12000,
+			"mental_drift_per_day": -8.0,
+			"severity_drift_per_day": 6.0,
+			"symptoms": [
+				{ "type": "psyche:message", "text": "psyche.symptom.stress.flashback", "chance": 0.02 },
+				{ "type": "psyche:sound", "sound": "minecraft:entity.ghast.scream", "volume": 0.2, "pitch": 1.6, "chance": 0.008 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:slowness", "duration": 400, "amplifier": 0, "chance": 0.02 }
+			]
+		},
+		{
+			"min_ticks": 36000,
+			"mental_drift_per_day": -4.0,
+			"severity_drift_per_day": 3.0,
+			"symptoms": [
+				{ "type": "psyche:message", "text": "psyche.symptom.stress.flashback", "chance": 0.01 },
+				{ "type": "psyche:particle", "particle": "minecraft:ash", "count": 2, "chance": 0.015 }
+			]
+		}
+	],
+	"treatments": [
+		{ "type": "psyche:item_use", "item": "psyche:hypnotic", "amount_per_day": 6.0 },
+		{ "type": "psyche:item_use", "item": "psyche:sedative", "amount_per_day": 0.6 },
+		{ "type": "psyche:companion", "amount_per_day": 2.0, "radius": 12.0 },
+		{ "type": "psyche:sleep", "amount_per_day": 1.5 },
+		{ "type": "psyche:time", "amount_per_day": 2.0 }
+	],
+	"comorbidities": {
+		"psyche:insomnia_disorder": 0.5
+	}
+}

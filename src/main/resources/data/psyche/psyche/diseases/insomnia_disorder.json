@@ -1,0 +1,40 @@
+{
+	"category": "psychological",
+	"display_name": "psyche.disease.insomnia_disorder",
+	"description": "长期孤独、焦虑导致的入睡困难。夜里总是醒着，白天则疲惫。",
+	"trigger_mode": "any",
+	"color": 6711039,
+	"triggers": [
+		{ "type": "psyche:flag", "key": "lonely_ticks", "value": 600.0, "ticks": 0 },
+		{ "type": "psyche:emotion_sustained", "emotion": "anxiety", "value": 45, "ticks": 2400 }
+	],
+	"stages": [
+		{
+			"min_ticks": 24000,
+			"mental_drift_per_day": -4.0,
+			"severity_drift_per_day": 2.0,
+			"symptoms": [
+				{ "type": "psyche:message", "text": "psyche.symptom.insomnia.awake", "chance": 0.006 },
+				{ "type": "psyche:sleep_block", "chance": 0.008 }
+			]
+		},
+		{
+			"min_ticks": 48000,
+			"mental_drift_per_day": -6.0,
+			"severity_drift_per_day": 3.0,
+			"symptoms": [
+				{ "type": "psyche:sleep_block", "chance": 0.015 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:mining_fatigue", "duration": 600, "amplifier": 0, "chance": 0.012 }
+			]
+		}
+	],
+	"treatments": [
+		{ "type": "psyche:item_use", "item": "psyche:hypnotic", "amount_per_day": 12.0 },
+		{ "type": "psyche:companion", "amount_per_day": 1.4, "radius": 12.0 },
+		{ "type": "psyche:item_use", "item": "psyche:sedative", "amount_per_day": 1.0 },
+		{ "type": "psyche:time", "amount_per_day": 0.4 }
+	],
+	"comorbidities": {
+		"psyche:adjustment_depression": 0.3
+	}
+}

@@ -1,0 +1,52 @@
+{
+	"category": "psychological",
+	"display_name": "psyche.disease.generalized_anxiety",
+	"description": "持续的、没有明确对象的紧张不安。不会让你丧失行动力，但会让人一直绷着。",
+	"trigger_mode": "any",
+	"color": 1496866,
+	"triggers": [
+		{ "type": "psyche:emotion_sustained", "emotion": "anxiety", "value": 50, "ticks": 1800 },
+		{ "type": "psyche:mental_health_below", "value": 60, "ticks": 3600 }
+	],
+	"stages": [
+		{
+			"min_ticks": 24000,
+			"mental_drift_per_day": -3.0,
+			"severity_drift_per_day": 2.5,
+			"symptoms": [
+				{ "type": "psyche:message", "text": "psyche.symptom.anxiety.racing", "chance": 0.012 },
+				{ "type": "psyche:sound", "sound": "minecraft:entity.player.breath", "volume": 0.4, "pitch": 1.3, "chance": 0.02 }
+			]
+		},
+		{
+			"min_ticks": 48000,
+			"mental_drift_per_day": -5.0,
+			"severity_drift_per_day": 3.0,
+			"symptoms": [
+				{ "type": "psyche:message", "text": "psyche.symptom.anxiety.watchful", "chance": 0.015 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:slowness", "duration": 300, "amplifier": 0, "chance": 0.012 },
+				{ "type": "psyche:particle", "particle": "minecraft:smoke", "count": 3, "chance": 0.02 }
+			]
+		},
+		{
+			"min_ticks": 72000,
+			"mental_drift_per_day": -7.0,
+			"severity_drift_per_day": 3.0,
+			"symptoms": [
+				{ "type": "psyche:sound", "sound": "minecraft:ambient.cave", "volume": 0.5, "pitch": 0.8, "chance": 0.02 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:weakness", "duration": 500, "amplifier": 0, "chance": 0.015 },
+				{ "type": "psyche:sleep_block", "chance": 0.01 }
+			]
+		}
+	],
+	"treatments": [
+		{ "type": "psyche:item_use", "item": "psyche:antidepressant", "amount_per_day": 0.8 },
+		{ "type": "psyche:sleep", "amount_per_day": 1.0 },
+		{ "type": "psyche:companion", "amount_per_day": 0.9, "radius": 12.0 },
+		{ "type": "psyche:time", "amount_per_day": 0.2 }
+	],
+	"comorbidities": {
+		"psyche:insomnia_disorder": 0.3,
+		"psyche:adjustment_depression": 0.25
+	}
+}

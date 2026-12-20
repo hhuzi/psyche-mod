@@ -1,0 +1,21 @@
+{
+  "display_name": "psyche.drug.hypnotic",
+  "price": 10,
+  "description": "安眠药。专门对付睡不着：强制让大脑停机，代价是醒来后一段时间反应迟钝。",
+  "duration_ticks": 2400,
+  "mental_drift_per_day": -0.3,
+  "side_effects": [
+    {
+      "type": "status_effect",
+      "effect": "minecraft:slowness",
+      "duration": 400,
+      "amplifier": 1,
+      "chance": 0.03
+    },
+    {
+      "type": "message",
+      "text": "psyche.side_effect.groggy",
+      "chance": 0.012
+    }
+  ]
+}

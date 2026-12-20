@@ -1,0 +1,21 @@
+{
+  "display_name": "psyche.drug.sedative",
+  "price": 12,
+  "description": "镇静剂。见效最快，压住急性惊恐与失眠；只是把症状按住，治不了根。",
+  "duration_ticks": 24000,
+  "mental_drift_per_day": -0.4,
+  "side_effects": [
+    {
+      "type": "status_effect",
+      "effect": "minecraft:slowness",
+      "duration": 300,
+      "amplifier": 1,
+      "chance": 0.02
+    },
+    {
+      "type": "message",
+      "text": "psyche.side_effect.sleepy",
+      "chance": 0.01
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+	"category": "psychiatric",
+	"display_name": "psyche.disease.organic_mental_disorder",
+	"description": "反复死亡与重生留下的器质性代价：大脑被反复重构，出现现实感模糊、记忆断裂、情绪麻木。这是本模组里唯一一个明确由“死亡次数”累积触发的疾病——死得越多越容易患上。药能压住，但根治很慢。",
+	"trigger_mode": "all",
+	"color": 10251263,
+	"triggers": [
+		{ "type": "psyche:death_count", "value": 5, "ticks": 0 }
+	],
+	"stages": [
+		{
+			"min_ticks": 24000,
+			"mental_drift_per_day": -10.0,
+			"severity_drift_per_day": 3.5,
+			"symptoms": [
+				{ "type": "psyche:message", "text": "psyche.symptom.organic.derealization", "chance": 0.012 },
+				{ "type": "psyche:sound", "sound": "minecraft:entity.warden.heartbeat", "volume": 0.3, "pitch": 0.9, "chance": 0.01 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:slowness", "duration": 400, "amplifier": 0, "chance": 0.012 }
+			]
+		},
+		{
+			"min_ticks": 60000,
+			"mental_drift_per_day": -7.0,
+			"severity_drift_per_day": 2.5,
+			"symptoms": [
+				{ "type": "psyche:message", "text": "psyche.symptom.organic.memory_gap", "chance": 0.012 },
+				{ "type": "psyche:particle", "particle": "minecraft:soul", "count": 4, "chance": 0.018 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:weakness", "duration": 500, "amplifier": 0, "chance": 0.012 },
+				{ "type": "psyche:sleep_block", "chance": 0.008 }
+			]
+		},
+		{
+			"min_ticks": 120000,
+			"mental_drift_per_day": -3.0,
+			"severity_drift_per_day": 1.2,
+			"symptoms": [
+				{ "type": "psyche:message", "text": "psyche.symptom.organic.numbness", "chance": 0.01 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:mining_fatigue", "duration": 600, "amplifier": 0, "chance": 0.008 }
+			]
+		}
+	],
+	"treatments": [
+		{ "type": "psyche:item_use", "item": "psyche:antipsychotic", "amount_per_day": 1.5 },
+		{ "type": "psyche:item_use", "item": "psyche:mood_stabilizer", "amount_per_day": 1.0 },
+		{ "type": "psyche:sleep", "amount_per_day": 0.6 },
+		{ "type": "psyche:light", "amount_per_day": 0.5, "min_light": 12 },
+		{ "type": "psyche:time", "amount_per_day": 0.2 }
+	]
+}

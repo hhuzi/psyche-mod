@@ -1,0 +1,28 @@
+{
+  "display_name": "psyche.drug.antipsychotic",
+  "price": 30,
+  "description": "抗精神病药。压住幻觉、妄想与思维紊乱，是严重精神障碍的主力；代价是整个人发沉、变慢。",
+  "duration_ticks": 24000,
+  "mental_drift_per_day": -0.5,
+  "side_effects": [
+    {
+      "type": "status_effect",
+      "effect": "minecraft:slowness",
+      "duration": 240,
+      "amplifier": 0,
+      "chance": 0.008
+    },
+    {
+      "type": "status_effect",
+      "effect": "minecraft:weakness",
+      "duration": 160,
+      "amplifier": 0,
+      "chance": 0.004
+    },
+    {
+      "type": "message",
+      "text": "psyche.side_effect.dulled",
+      "chance": 0.006
+    }
+  ]
+}

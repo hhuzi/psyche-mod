@@ -1,0 +1,47 @@
+{
+	"category": "psychological",
+	"display_name": "psyche.disease.post_traumatic_stress",
+	"description": "重大丧失或外伤之后长期存在的再体验与过度警觉。会反复闪回、睡不踏实、听见一点动静就绷紧。靠陪伴、规律睡眠与时间推移缓解，不是靠吃药。",
+	"trigger_mode": "any",
+	"color": 5939158,
+	"triggers": [
+		{ "type": "psyche:flag", "key": "nearby_death", "value": 1.0, "ticks": 0 },
+		{ "type": "psyche:flag", "key": "trauma:fall", "value": 1.0, "ticks": 0 },
+		{ "type": "psyche:flag", "key": "damage_taken", "value": 8.0, "ticks": 0 },
+		{ "type": "psyche:trauma_exposure", "radius": 10.0, "min_count": 2, "ticks": 600 }
+	],
+	"stages": [
+		{
+			"min_ticks": 24000,
+			"mental_drift_per_day": -5.0,
+			"severity_drift_per_day": 3.0,
+			"symptoms": [
+				{ "type": "psyche:message", "text": "psyche.symptom.stress.flashback", "chance": 0.012 },
+				{ "type": "psyche:sound", "sound": "minecraft:ambient.cave", "volume": 0.5, "pitch": 0.8, "chance": 0.012 },
+				{ "type": "psyche:sleep_block", "chance": 0.006 },
+				{ "type": "psyche:trauma_proximity", "radius": 10.0, "chance": 0.006, "fear": 6.0, "anxiety": 4.0 }
+			]
+		},
+		{
+			"min_ticks": 48000,
+			"mental_drift_per_day": -8.0,
+			"severity_drift_per_day": 4.0,
+			"symptoms": [
+				{ "type": "psyche:message", "text": "psyche.symptom.stress.hypervigilance", "chance": 0.015 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:slowness", "duration": 400, "amplifier": 0, "chance": 0.012 },
+				{ "type": "psyche:sound", "sound": "minecraft:entity.warden.heartbeat", "volume": 0.3, "pitch": 1.1, "chance": 0.01 },
+				{ "type": "psyche:flee", "chance": 0.01 },
+				{ "type": "psyche:trauma_proximity", "radius": 12.0, "chance": 0.012, "fear": 10.0, "anxiety": 6.0, "mental": 1.0 }
+			]
+		}
+	],
+	"treatments": [
+		{ "type": "psyche:item_use", "item": "psyche:antidepressant", "amount_per_day": 0.8 },
+		{ "type": "psyche:companion", "amount_per_day": 1.2, "radius": 12.0 },
+		{ "type": "psyche:sleep", "amount_per_day": 0.7 },
+		{ "type": "psyche:time", "amount_per_day": 0.2 }
+	],
+	"comorbidities": {
+		"psyche:insomnia_disorder": 0.3
+	}
+}

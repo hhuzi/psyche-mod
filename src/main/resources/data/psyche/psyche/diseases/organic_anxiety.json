@@ -1,0 +1,40 @@
+{
+	"category": "psychiatric",
+	"display_name": "psyche.disease.organic_anxiety",
+	"description": "由中毒、虚弱、长期挨饿等躯体因素引起的焦虑状态。病因在身体上，必须解除躯体因素或使用药物。",
+	"trigger_mode": "any",
+	"color": 13395456,
+	"triggers": [
+		{ "type": "psyche:has_effect", "effect": "minecraft:poison", "ticks": 400 },
+		{ "type": "psyche:has_effect", "effect": "minecraft:weakness", "ticks": 1200 },
+		{ "type": "psyche:health_below", "value": 0.4, "ticks": 1200 }
+	],
+	"stages": [
+		{
+			"min_ticks": 24000,
+			"mental_drift_per_day": -6.0,
+			"severity_drift_per_day": 4.0,
+			"symptoms": [
+				{ "type": "psyche:message", "text": "psyche.symptom.organic.heart", "chance": 0.015 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:weakness", "duration": 400, "amplifier": 0, "chance": 0.015 },
+				{ "type": "psyche:sound", "sound": "minecraft:entity.warden.heartbeat", "volume": 0.3, "pitch": 1.2, "chance": 0.02 }
+			]
+		},
+		{
+			"min_ticks": 48000,
+			"mental_drift_per_day": -9.0,
+			"severity_drift_per_day": 5.0,
+			"symptoms": [
+				{ "type": "psyche:status_effect", "effect": "minecraft:weakness", "duration": 500, "amplifier": 1, "chance": 0.015 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:slowness", "duration": 400, "amplifier": 0, "chance": 0.015 },
+				{ "type": "psyche:flee", "chance": 0.01 }
+			]
+		}
+	],
+	"treatments": [
+		{ "type": "psyche:item_use", "item": "minecraft:milk_bucket", "amount_per_day": 3.0 },
+		{ "type": "psyche:item_use", "item": "psyche:sedative", "amount_per_day": 1.5 },
+		{ "type": "psyche:light", "amount_per_day": 0.6, "min_light": 10 },
+		{ "type": "psyche:time", "amount_per_day": 0.2 }
+	]
+}

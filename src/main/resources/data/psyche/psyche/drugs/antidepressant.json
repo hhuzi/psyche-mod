@@ -1,0 +1,21 @@
+{
+  "display_name": "psyche.drug.antidepressant",
+  "price": 26,
+  "description": "抗抑郁药（SSRI）。把 5-羟色胺的缺口补上，对抑郁、焦虑、创伤后的持续低落最有效；起效慢，要按时吃。",
+  "duration_ticks": 24000,
+  "mental_drift_per_day": -0.3,
+  "side_effects": [
+    {
+      "type": "status_effect",
+      "effect": "minecraft:mining_fatigue",
+      "duration": 240,
+      "amplifier": 0,
+      "chance": 0.004
+    },
+    {
+      "type": "message",
+      "text": "psyche.side_effect.dry_mouth",
+      "chance": 0.008
+    }
+  ]
+}

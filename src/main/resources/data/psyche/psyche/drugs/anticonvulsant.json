@@ -1,0 +1,23 @@
+{
+  "display_name": "psyche.drug.anticonvulsant",
+  "price": 22,
+  "description": "抗癫痫药。针对异常放电引起的意识与情绪问题（癫痫所致精神障碍、谵妄）。",
+  "duration_ticks": 24000,
+  "mental_drift_per_day": 0.0,
+  "side_effects": [
+    {
+      "type": "status_effect",
+      "effect": "minecraft:slowness",
+      "duration": 120,
+      "amplifier": 0,
+      "chance": 0.006
+    },
+    {
+      "type": "status_effect",
+      "effect": "minecraft:weakness",
+      "duration": 120,
+      "amplifier": 0,
+      "chance": 0.003
+    }
+  ]
+}

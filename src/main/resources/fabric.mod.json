@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "psyche",
+	"version": "${version}",
+	"name": "Psyche 心境",
+	"description": "为所有生物增加精神健康值与情绪系统，以及可扩展的心理疾病 / 精神疾病框架（非器质性 / 器质性两大类）。",
+	"authors": [
+		"Huazi"
+	],
+	"contact": {
+		"sources": ""
+	},
+	"license": "GPL-3.0",
+	"icon": "assets/psyche/icon.png",
+	"environment": "*",
+	"mixins": [
+		"psyche.mixins.json"
+	],
+	"entrypoints": {
+		"main": [
+			"com.huazi.psyche.Psyche"
+		],
+		"client": [
+			"com.huazi.psyche.client.PsycheClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.15.0",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*"
+	}
+}

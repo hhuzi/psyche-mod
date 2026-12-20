@@ -1,0 +1,52 @@
+{
+	"category": "psychological",
+	"display_name": "psyche.disease.adjustment_depression",
+	"description": "长期低落情绪与低精神健康值诱发的心因性抑郁状态。表现为行动迟缓、疲惫、做不动事。靠睡眠、光照、陪伴和改善环境缓解。",
+	"trigger_mode": "any",
+	"color": 4544576,
+	"triggers": [
+		{ "type": "psyche:mental_health_below", "value": 55, "ticks": 2400 },
+		{ "type": "psyche:emotion_sustained", "emotion": "sadness", "value": 55, "ticks": 1800 }
+	],
+	"stages": [
+		{
+			"min_ticks": 24000,
+			"mental_drift_per_day": -4.0,
+			"severity_drift_per_day": 3.0,
+			"symptoms": [
+				{ "type": "psyche:message", "text": "psyche.symptom.depression.low_mood", "chance": 0.012 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:slowness", "duration": 400, "amplifier": 0, "chance": 0.015 }
+			]
+		},
+		{
+			"min_ticks": 48000,
+			"mental_drift_per_day": -7.0,
+			"severity_drift_per_day": 4.0,
+			"symptoms": [
+				{ "type": "psyche:message", "text": "psyche.symptom.depression.worthless", "chance": 0.015 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:weakness", "duration": 500, "amplifier": 0, "chance": 0.015 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:mining_fatigue", "duration": 600, "amplifier": 0, "chance": 0.012 }
+			]
+		},
+		{
+			"min_ticks": 96000,
+			"mental_drift_per_day": -10.0,
+			"severity_drift_per_day": 4.0,
+			"symptoms": [
+				{ "type": "psyche:message", "text": "psyche.symptom.depression.worthless", "chance": 0.02 },
+				{ "type": "psyche:status_effect", "effect": "minecraft:weakness", "duration": 500, "amplifier": 1, "chance": 0.02 },
+				{ "type": "psyche:sleep_block", "chance": 0.008 }
+			]
+		}
+	],
+	"treatments": [
+		{ "type": "psyche:item_use", "item": "psyche:antidepressant", "amount_per_day": 1.2 },
+		{ "type": "psyche:sleep", "amount_per_day": 1.2 },
+		{ "type": "psyche:companion", "amount_per_day": 0.8, "radius": 12.0 },
+		{ "type": "psyche:light", "amount_per_day": 0.5, "min_light": 12 },
+		{ "type": "psyche:time", "amount_per_day": 0.15 }
+	],
+	"comorbidities": {
+		"psyche:insomnia_disorder": 0.35
+	}
+}

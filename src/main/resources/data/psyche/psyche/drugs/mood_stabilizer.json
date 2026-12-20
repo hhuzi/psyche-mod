@@ -1,0 +1,21 @@
+{
+  "display_name": "psyche.drug.mood_stabilizer",
+  "price": 24,
+  "description": "心境稳定剂。把情绪的高峰和低谷都压回中线，双相必备；单独吃压不住急性幻觉。",
+  "duration_ticks": 24000,
+  "mental_drift_per_day": -0.2,
+  "side_effects": [
+    {
+      "type": "status_effect",
+      "effect": "minecraft:slowness",
+      "duration": 160,
+      "amplifier": 0,
+      "chance": 0.006
+    },
+    {
+      "type": "message",
+      "text": "psyche.side_effect.thirsty",
+      "chance": 0.008
+    }
+  ]
+}
