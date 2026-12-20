@@ -65,10 +65,16 @@ public class MentalTickHandler implements ServerTickEvents.EndTick {
 
 				if (player) {
 					ServerPlayerEntity serverPlayer = (ServerPlayerEntity) living;
-					PsychosisEngine.tick(serverPlayer, state);
-					DrugEffects.tick(serverPlayer, state, interval);
-					ComfortRecovery.tick(serverPlayer, state, world);
-					PsycheNetworking.sendState(serverPlayer, state);
+					// 玩家侧的各种演出、药效、同步全在这里。任何一处抛异常都会顺着
+					// 服务端 tick 线程往上冒，把整个存档的 tick 打死——这里必须兜住。
+					try {
+						PsychosisEngine.tick(serverPlayer, state);
+						DrugEffects.tick(serverPlayer, state, interval);
+						ComfortRecovery.tick(serverPlayer, state, world);
+						PsycheNetworking.sendState(serverPlayer, state);
+					} catch (RuntimeException e) {
+						Psyche.LOGGER.error("[Psyche] 玩家状态更新异常：{}", serverPlayer.getName().getString(), e);
+					}
 				}
 			}
 		}

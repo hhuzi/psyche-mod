@@ -71,11 +71,30 @@ public class Psyche implements ModInitializer {
 				DiseaseEngine.clearCounters(handler.getPlayer().getUuid()));
 
 		// 事件刺激源
-		ServerLivingEntityEvents.ALLOW_DAMAGE.register(MentalEvents::onDamage);
-		ServerLivingEntityEvents.AFTER_DEATH.register(MentalEvents::onDeath);
+		// 这两个回调跑在伤害/死亡的调用链里，抛异常会顺着服务端 tick 线程冒上去，
+		// 一崩就是整局游戏，所以必须在这里兜住，只记日志。
+		ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
+			try {
+				return MentalEvents.onDamage(entity, source, amount);
+			} catch (RuntimeException e) {
+				LOGGER.error("[Psyche] 受击事件处理异常：{}", entity.getName().getString(), e);
+				return true;
+			}
+		});
+		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+			try {
+				MentalEvents.onDeath(entity, source);
+			} catch (RuntimeException e) {
+				LOGGER.error("[Psyche] 死亡事件处理异常：{}", entity.getName().getString(), e);
+			}
+		});
 		UseItemCallback.EVENT.register((player, world, hand) -> {
 			if (player instanceof ServerPlayerEntity serverPlayer) {
-				MentalEvents.onItemUse(serverPlayer, player.getStackInHand(hand));
+				try {
+					MentalEvents.onItemUse(serverPlayer, player.getStackInHand(hand));
+				} catch (RuntimeException e) {
+					LOGGER.error("[Psyche] 使用物品事件处理异常：{}", serverPlayer.getName().getString(), e);
+				}
 			}
 			return TypedActionResult.pass(player.getStackInHand(hand));
 		});
