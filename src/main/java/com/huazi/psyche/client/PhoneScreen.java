@@ -30,6 +30,10 @@ public class PhoneScreen extends Screen {
 	/** 悬停提示：矩形 + 文本 */
 	private final List<Object[]> tips = new ArrayList<>();
 	private int tab;
+	/** 当前页的滚动量（像素）与可滚动上限；每帧由各页重新计算 */
+	private double scroll;
+	private int scrollMax;
+	private static final int SCROLL_STEP = 18;
 
 	public PhoneScreen() {
 		super(Text.translatable("psyche.phone.title"));
@@ -40,6 +44,7 @@ public class PhoneScreen extends Screen {
 		this.renderBackground(context);
 		hits.clear();
 		tips.clear();
+		scrollMax = 0;
 
 		int px = (this.width - PANEL_W) / 2;
 		int py = (this.height - PANEL_H) / 2;
@@ -63,7 +68,10 @@ public class PhoneScreen extends Screen {
 			boolean hover = mouseX >= tx1 && mouseX < tx2 && mouseY >= py + 22 && mouseY <= py + 40;
 			context.fill(tx1, py + 22, tx2, py + 40, active ? 0xFF2A3A4A : hover ? 0xFF222C36 : 0xFF161E26);
 			int finalI = i;
-			hits.add(new Hit(tx1, py + 22, tx2, py + 40, () -> tab = finalI));
+			hits.add(new Hit(tx1, py + 22, tx2, py + 40, () -> {
+				tab = finalI;
+				scroll = 0;
+			}));
 			context.drawCenteredTextWithShadow(this.textRenderer,
 					Text.literal(TABS[i]).formatted(active ? Formatting.WHITE : Formatting.GRAY),
 					(tx1 + tx2) / 2, py + 28, 0xFFFFFF);
@@ -73,7 +81,7 @@ public class PhoneScreen extends Screen {
 		int contentBottom = py + PANEL_H - 22;
 		switch (tab) {
 			case 0 -> renderStatus(context, px, py, contentTop, mouseX, mouseY);
-			case 1 -> renderExams(context, px, contentTop, mouseX, mouseY);
+			case 1 -> renderExams(context, px, py, contentTop, mouseX, mouseY);
 			default -> renderShop(context, px, py, contentTop, mouseX, mouseY);
 		}
 
@@ -102,84 +110,123 @@ public class PhoneScreen extends Screen {
 				Text.literal("心境 " + Math.round(ClientState.mentalHealth) + "/100　死亡 " + ClientState.deathCount + " 次"),
 				px + 12, top + 2, 0xFFFFFF);
 
-		int y = top + 20;
+		int rowH = 17;
+		int listTop = top + 18;
+		int listBottom = py + PANEL_H - 24;
+
 		if (PhoneState.diseases.isEmpty()) {
 			String line = ClientState.undetectedCount > 0
 					? "病历还是空的——但你不太对劲（" + ClientState.undetectedCount + " 项异常未查）"
 					: "目前没有确诊的精神或心理疾病。";
-			context.drawTextWithShadow(this.textRenderer, Text.literal(line), px + 14, y,
+			context.drawTextWithShadow(this.textRenderer, Text.literal(line), px + 14, listTop,
 					ClientState.undetectedCount > 0 ? 0xFFE0C040 : 0xFF8A939C);
 			return;
 		}
+
+		int total = PhoneState.diseases.size() * rowH;
+		clampScroll(total - (listBottom - listTop));
+
+		// 裁切：滚出面板的条目不许画到标题栏和页脚上
+		context.enableScissor(px + 8, listTop - 2, px + PANEL_W - 8, listBottom);
+		int y = listTop - (int) scroll;
 		for (PhoneState.DiseaseRow row : PhoneState.diseases) {
 			int x1 = px + 10;
 			int x2 = px + PANEL_W - 10;
-			boolean hover = mouseX >= x1 && mouseX <= x2 && mouseY >= y - 2 && mouseY <= y + 12;
-			context.fill(x1, y - 2, x2, y + 12, hover ? 0x30FFFFFF : 0x14FFFFFF);
-			context.fill(x1 + 3, y + 2, x1 + 7, y + 10, row.organic() ? 0xFF9C6BFF : 0xFF4FB3D9);
-			context.drawTextWithShadow(this.textRenderer, displayName(row.name()), x1 + 12, y, 0xFFFFFF);
-			String right = "阶段 " + (row.stage() + 1) + "/" + row.maxStage()
-					+ "  " + Math.round(row.severity() * 100) + "%";
-			context.drawTextWithShadow(this.textRenderer, Text.literal(right),
-					x2 - 6 - this.textRenderer.getWidth(right), y, 0xCCCCCC);
-			tips.add(new Object[]{new int[]{x1, y - 2, x2, y + 12}, chunk(row.description() == null || row.description().isEmpty()
-							? "（无描述）" : row.description())});
-			y += 17;
+			boolean visible = y + 14 >= listTop && y - 2 <= listBottom;
+			if (visible) {
+				boolean hover = mouseX >= x1 && mouseX <= x2 && mouseY >= y - 2 && mouseY <= y + 12;
+				context.fill(x1, y - 2, x2, y + 12, hover ? 0x30FFFFFF : 0x14FFFFFF);
+				context.fill(x1 + 3, y + 2, x1 + 7, y + 10, row.organic() ? 0xFF9C6BFF : 0xFF4FB3D9);
+				context.drawTextWithShadow(this.textRenderer, displayName(row.name()), x1 + 12, y, 0xFFFFFF);
+				String right = "阶段 " + (row.stage() + 1) + "/" + row.maxStage()
+						+ "  " + Math.round(row.severity() * 100) + "%";
+				context.drawTextWithShadow(this.textRenderer, Text.literal(right),
+						x2 - 6 - this.textRenderer.getWidth(right), y, 0xCCCCCC);
+				tips.add(new Object[]{new int[]{x1, y - 2, x2, y + 12}, chunk(row.description() == null || row.description().isEmpty()
+						? "（无描述）" : row.description())});
+			}
+			y += rowH;
 		}
+		context.disableScissor();
+		drawScrollbar(context, px, listTop, listBottom);
 	}
 
 	// ------------------------------------------------------------ 检查
 
-	private void renderExams(DrawContext context, int px, int top, int mouseX, int mouseY) {
-		int y = top + 2;
+	private void renderExams(DrawContext context, int px, int py, int top, int mouseX, int mouseY) {
+		int rowH = 22;
+		int listTop = top + 2;
+		int listBottom = py + PANEL_H - 24;
+		int total = PhoneState.exams.size() * rowH + 18;
+		clampScroll(total - (listBottom - listTop));
+
+		context.enableScissor(px + 8, listTop - 2, px + PANEL_W - 8, listBottom);
+		int y = listTop - (int) scroll;
 		for (PhoneState.ExamRow row : PhoneState.exams) {
 			int x1 = px + 10;
 			int x2 = px + PANEL_W - 10;
-			boolean hover = mouseX >= x1 && mouseX <= x2 && mouseY >= y - 2 && mouseY <= y + 16;
-			context.fill(x1, y - 2, x2, y + 16, hover ? 0x30FFFFFF : 0x14FFFFFF);
-			context.drawTextWithShadow(this.textRenderer, Text.translatable(row.nameKey()),
-					x1 + 8, y + 2, row.hasTarget() ? 0xFFFFFF : 0xFF8A939C);
-			String price = row.cost() <= 0 ? "免费" : row.cost() + " ◇";
-			context.drawTextWithShadow(this.textRenderer, Text.literal(price),
-					x2 - 8 - this.textRenderer.getWidth(price), y + 2, 0xFF7FE0A0);
-			if (row.hasTarget()) {
-				context.drawTextWithShadow(this.textRenderer, Text.literal("有可查异常").formatted(Formatting.YELLOW),
-						x1 + 8 + 92, y + 2, 0xFFFFFF);
+			boolean visible = y + 18 >= listTop && y - 2 <= listBottom;
+			if (visible) {
+				boolean hover = mouseX >= x1 && mouseX <= x2 && mouseY >= y - 2 && mouseY <= y + 16;
+				context.fill(x1, y - 2, x2, y + 16, hover ? 0x30FFFFFF : 0x14FFFFFF);
+				context.drawTextWithShadow(this.textRenderer, Text.translatable(row.nameKey()),
+						x1 + 8, y + 2, row.hasTarget() ? 0xFFFFFF : 0xFF8A939C);
+				String price = row.cost() <= 0 ? "免费" : row.cost() + " ◇";
+				context.drawTextWithShadow(this.textRenderer, Text.literal(price),
+						x2 - 8 - this.textRenderer.getWidth(price), y + 2, 0xFF7FE0A0);
+				if (row.hasTarget()) {
+					context.drawTextWithShadow(this.textRenderer, Text.literal("有可查异常").formatted(Formatting.YELLOW),
+							x1 + 8 + 92, y + 2, 0xFFFFFF);
+				}
+				final String type = row.type();
+				hits.add(new Hit(x1, y - 2, x2, y + 16, () -> PhoneState.sendAction("exam", type)));
 			}
-			final String type = row.type();
-			hits.add(new Hit(x1, y - 2, x2, y + 16, () -> PhoneState.sendAction("exam", type)));
-			y += 22;
+			y += rowH;
 		}
 		context.drawTextWithShadow(this.textRenderer,
 				Text.literal("检查结果会直接写进病历，之后才开得出对应的药。").formatted(Formatting.GRAY),
 				px + 12, y + 4, 0x8A939C);
+		context.disableScissor();
+		drawScrollbar(context, px, listTop, listBottom);
 	}
 
 	// ------------------------------------------------------------ 购药
 
 	private void renderShop(DrawContext context, int px, int py, int top, int mouseX, int mouseY) {
-		int y = top;
+		int rowH = 18;
+		int listTop = top;
+		int listBottom = py + PANEL_H - 54;
+		int total = PhoneState.drugs.size() * rowH;
+		clampScroll(total - (listBottom - listTop));
+
+		context.enableScissor(px + 8, listTop - 2, px + PANEL_W - 8, listBottom);
+		int y = listTop - (int) scroll;
 		for (PhoneState.DrugRow row : PhoneState.drugs) {
 			int x1 = px + 10;
 			int x2 = px + PANEL_W - 10;
-			boolean hover = mouseX >= x1 && mouseX <= x2 && mouseY >= y - 2 && mouseY <= y + 14;
-			context.fill(x1, y - 2, x2, y + 14, hover && row.unlocked() ? 0x30FFFFFF : 0x14FFFFFF);
-			int color = row.unlocked() ? 0xFFFFFFFF : 0xFF7A838C;
-			context.drawTextWithShadow(this.textRenderer, displayName(row.nameKey()), x1 + 8, y, color);
-			String right = row.unlocked() ? row.price() + " ◇" : "未确诊";
-			context.drawTextWithShadow(this.textRenderer, Text.literal(right),
-					x2 - 8 - this.textRenderer.getWidth(right), y,
-					row.unlocked() ? 0xFF7FE0A0 : 0xFF7A838C);
-			if (!row.description().isEmpty()) {
-				tips.add(new Object[]{new int[]{x1, y - 2, x2, y + 14},
-						chunk(row.description())});
+			boolean visible = y + 16 >= listTop && y - 2 <= listBottom;
+			if (visible) {
+				boolean hover = mouseX >= x1 && mouseX <= x2 && mouseY >= y - 2 && mouseY <= y + 14;
+				context.fill(x1, y - 2, x2, y + 14, hover && row.unlocked() ? 0x30FFFFFF : 0x14FFFFFF);
+				int color = row.unlocked() ? 0xFFFFFFFF : 0xFF7A838C;
+				context.drawTextWithShadow(this.textRenderer, displayName(row.nameKey()), x1 + 8, y, color);
+				String right = row.unlocked() ? row.price() + " ◇" : "未确诊";
+				context.drawTextWithShadow(this.textRenderer, Text.literal(right),
+						x2 - 8 - this.textRenderer.getWidth(right), y,
+						row.unlocked() ? 0xFF7FE0A0 : 0xFF7A838C);
+				if (!row.description().isEmpty()) {
+					tips.add(new Object[]{new int[]{x1, y - 2, x2, y + 14},
+							chunk(row.description())});
+				}
+				if (row.unlocked()) {
+					final String itemId = row.itemId();
+					hits.add(new Hit(x1, y - 2, x2, y + 14, () -> PhoneState.sendAction("buy", itemId)));
+				}
 			}
-			if (row.unlocked()) {
-				final String itemId = row.itemId();
-				hits.add(new Hit(x1, y - 2, x2, y + 14, () -> PhoneState.sendAction("buy", itemId)));
-			}
-			y += 18;
+			y += rowH;
 		}
+		context.disableScissor();
+		drawScrollbar(context, px, listTop, listBottom);
 
 		// 充值按钮
 		int bx1 = px + 10;
@@ -203,6 +250,44 @@ public class PhoneScreen extends Screen {
 			}
 		}
 		return super.mouseClicked(mouseX, mouseY, button);
+	}
+
+	/** 滚轮翻页；没有可滚内容时交回原版处理 */
+	@Override
+	public boolean mouseScrolled(double mouseX, double mouseY, double amount) {
+		if (scrollMax > 0) {
+			scroll -= amount * SCROLL_STEP;
+			if (scroll < 0) {
+				scroll = 0;
+			} else if (scroll > scrollMax) {
+				scroll = scrollMax;
+			}
+			return true;
+		}
+		return super.mouseScrolled(mouseX, mouseY, amount);
+	}
+
+	/** 传入"内容高度 - 可视高度"，即最大可滚距离；顺手把滚动量夹回合法范围 */
+	private void clampScroll(int overflow) {
+		scrollMax = Math.max(0, overflow);
+		if (scroll < 0) {
+			scroll = 0;
+		} else if (scroll > scrollMax) {
+			scroll = scrollMax;
+		}
+	}
+
+	/** 只在内容超出可视区时画一根细滚动条 */
+	private void drawScrollbar(DrawContext context, int px, int listTop, int listBottom) {
+		if (scrollMax <= 0) {
+			return;
+		}
+		int x = px + PANEL_W - 6;
+		context.fill(x, listTop, x + 2, listBottom, 0x30FFFFFF);
+		int viewH = listBottom - listTop;
+		int thumbH = Math.max(12, viewH * viewH / (viewH + scrollMax));
+		int thumbY = listTop + (int) ((viewH - thumbH) * (scroll / scrollMax));
+		context.fill(x, thumbY, x + 2, thumbY + thumbH, 0x90AFC6D8);
 	}
 
 	@Override
