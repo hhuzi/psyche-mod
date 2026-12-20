@@ -48,13 +48,18 @@ public final class PsychosisEngine {
 		}
 		// 0（刚到阈值）→ 1（心境归零）
 		float severity = 1.0f - Math.max(0.0f, mental) / threshold;
+		// 难度缩放：和平为 0（完全不演出），困难频率更高
+		float scale = DifficultyScale.psychosisRate();
+		if (scale <= 0.0f) {
+			return;
+		}
 		Random random = player.getRandom();
 
 		// v0.7.1 降频：原来 0.1/s 意味着每 10 秒一次幻听，玩起来吵得没法用。
 		// 现在把配置值当"上限"，再乘一个随严重度变化的系数：
 		// 刚到阈值 ≈ 每 3 分钟一次，心境见底 ≈ 每 40 秒一次。
 		if (config.psychosisSounds
-				&& random.nextFloat() < config.psychosisSoundChance * 0.15f * (0.4f + 1.2f * severity)) {
+				&& random.nextFloat() < config.psychosisSoundChance * 0.15f * (0.4f + 1.2f * severity) * scale) {
 			SoundEvent sound = VOICES[random.nextInt(VOICES.length)];
 			// playSound(SoundEvent, SoundCategory, volume, pitch) 只发给这名玩家
 			player.playSound(sound, SoundCategory.AMBIENT,
@@ -62,7 +67,7 @@ public final class PsychosisEngine {
 		}
 
 		// 变暗同理：每秒 0.06 基本等于常驻，压到心境见底也才 ~80 秒一次
-		if (config.psychosisDarkness && random.nextFloat() < 0.012f * (0.3f + 0.7f * severity)) {
+		if (config.psychosisDarkness && random.nextFloat() < 0.012f * (0.3f + 0.7f * severity) * scale) {
 			if (!player.hasStatusEffect(StatusEffects.DARKNESS)) {
 				player.addStatusEffect(new StatusEffectInstance(StatusEffects.DARKNESS,
 						100 + random.nextInt(120), 0, true, false, false));

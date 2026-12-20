@@ -93,7 +93,8 @@ public final class EmotionEngine {
 
 		// —— 情绪 → 精神健康 ——
 		float balance = state.emotionBalance();
-		float drift = balance * config.emotionInfluencePerSecond;
+		// 难度缩放：简单难度掉得慢，困难掉得快
+		float drift = balance * config.emotionInfluencePerSecond * DifficultyScale.driftRate();
 		// 长期无情绪波动时缓慢回归基线（模拟心理弹性）
 		if (Math.abs(balance) < 0.15f && state.getDiseases().isEmpty()) {
 			drift += (MentalState.BASELINE - state.getMentalHealth()) * 0.0008f;

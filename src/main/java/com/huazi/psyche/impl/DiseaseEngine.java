@@ -102,6 +102,10 @@ public final class DiseaseEngine {
 		if (!PsycheConfig.get().allowNewDiseases) {
 			return;
 		}
+		// 和平难度下不再自然发病（已有的病照常推进、照常可治）
+		if (DifficultyScale.blocksNewDiseases()) {
+			return;
+		}
 		Map<String, Long> counters = TRIGGER_COUNTERS.computeIfAbsent(entity.getUuid(), k -> new HashMap<>());
 		for (DiseaseDefinition def : new ArrayList<>(RegistryHolder.registry().all())) {
 			if (state.hasDisease(def.getId())) {
@@ -127,6 +131,8 @@ public final class DiseaseEngine {
 										   DiseaseDefinition def, Map<String, Long> counters) {
 		int satisfied = 0;
 		int total = 0;
+		// 难度缩放在这里生效：简单难度攒得慢，困难攒得快，和平直接不攒
+		long step = Math.max(1L, Math.round(TICK_STEP * DifficultyScale.triggerRate()));
 		for (int i = 0; i < def.getTriggers().size(); i++) {
 			Def triggerDef = def.getTriggers().get(i);
 			TriggerType type = PsycheRegistries.TRIGGERS.get(triggerDef.getType());
@@ -139,7 +145,7 @@ public final class DiseaseEngine {
 			try {
 				DefContext ctx = new DefContext(entity, world, state, def, null, triggerDef.getParams(), 1.0f);
 				if (type.test(ctx)) {
-					long value = counters.getOrDefault(key, 0L) + TICK_STEP;
+					long value = counters.getOrDefault(key, 0L) + step;
 					counters.put(key, value);
 					if (value >= Math.max(0L, type.requiredTicks(ctx))) {
 						satisfied++;
