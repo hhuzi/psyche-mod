@@ -30,6 +30,11 @@ public class PsycheConfig {
 	public boolean allowNewDiseases = true;
 	/** 模拟间隔（tick），最低 20 */
 	public int tickIntervalTicks = 20;
+	/**
+	 * 难度模式："world" = 跟随世界难度（默认），
+	 * 也可以写 "peaceful" / "easy" / "normal" / "hard" 强行锁定。
+	 */
+	public String difficultyMode = "world";
 	/** 非玩家生物距离玩家多远内才参与模拟 */
 	public double simulationRadius = 64.0;
 

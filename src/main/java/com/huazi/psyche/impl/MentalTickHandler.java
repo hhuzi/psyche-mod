@@ -36,6 +36,12 @@ public class MentalTickHandler implements ServerTickEvents.EndTick {
 			return;
 		}
 
+		// 难度跟随世界：取主世界当前难度，供 DifficultyScale 使用
+		ServerWorld overworld = server.getOverworld();
+		if (overworld != null) {
+			DifficultyScale.update(overworld.getDifficulty());
+		}
+
 		for (ServerWorld world : server.getWorlds()) {
 			for (Entity entity : world.iterateEntities()) {
 				if (!(entity instanceof LivingEntity living) || !living.isAlive()) {
