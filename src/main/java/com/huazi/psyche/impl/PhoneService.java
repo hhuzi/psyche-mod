@@ -76,7 +76,11 @@ public final class PhoneService {
 
 	/** 手机界面所需的全部数据 */
 	public record PhoneData(int balance, java.util.List<DiseaseRow> diseases, java.util.List<ExamRow> exams,
-							java.util.List<DrugRow> drugs) {
+							java.util.List<DrugRow> drugs, java.util.List<ActiveDrugRow> activeDrugs) {
+	}
+
+	/** 状态页底部"正在服用"的一行：药名 / 叠了几剂 / 还剩多久 / 满效多久 */
+	public record ActiveDrugRow(String name, int dose, long remaining, long total) {
 	}
 
 	public record DiseaseRow(String id, String name, String categoryKey, String description, int stage, int maxStage,
@@ -132,7 +136,21 @@ public final class PhoneService {
 					priceFor(state, drugId), unlocked));
 		}
 
-		return new PhoneData(Math.max(0, state.getEmeralds()), diseases, exams, drugs);
+		return new PhoneData(Math.max(0, state.getEmeralds()), diseases, exams, drugs, activeDrugs(state));
+	}
+
+	/** 正在生效的药，供状态页展示（单剂也要显示，不是只有过量才冒出来） */
+	private static java.util.List<ActiveDrugRow> activeDrugs(MentalState state) {
+		java.util.List<ActiveDrugRow> rows = new java.util.ArrayList<>();
+		for (Map.Entry<String, Long> e : state.getDrugTicks().entrySet()) {
+			String itemId = e.getKey();
+			Identifier id = Identifier.tryParse(itemId);
+			String name = id == null ? itemId : Registries.ITEM.get(id).getName().getString();
+			DrugManager.DrugInfo info = id == null ? null : DrugManager.info(id);
+			long total = info == null ? e.getValue() : Math.max(1L, info.durationTicks());
+			rows.add(new ActiveDrugRow(name, state.getDrugDoses(itemId), e.getValue(), total));
+		}
+		return rows;
 	}
 
 	/** 检查费。v0.7.1 起默认免费（examFree），配置里仍可改回收费。 */

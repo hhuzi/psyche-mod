@@ -23,20 +23,26 @@ public final class PhoneState {
 	public record DrugRow(String itemId, String nameKey, String description, int price, boolean unlocked) {
 	}
 
+	/** 正在服用的药：药名 / 剂数 / 剩余 tick / 满效 tick */
+	public record ActiveDrugRow(String name, int dose, long remaining, long total) {
+	}
+
 	public static int balance;
 	public static List<DiseaseRow> diseases = new ArrayList<>();
 	public static List<ExamRow> exams = new ArrayList<>();
 	public static List<DrugRow> drugs = new ArrayList<>();
+	public static List<ActiveDrugRow> activeDrugs = new ArrayList<>();
 
 	private PhoneState() {
 	}
 
 	public static void update(int newBalance, List<DiseaseRow> newDiseases, List<ExamRow> newExams,
-							  List<DrugRow> newDrugs) {
+							  List<DrugRow> newDrugs, List<ActiveDrugRow> newActiveDrugs) {
 		balance = newBalance;
 		diseases = newDiseases;
 		exams = newExams;
 		drugs = newDrugs;
+		activeDrugs = newActiveDrugs;
 	}
 
 	public static void reset() {
@@ -44,6 +50,7 @@ public final class PhoneState {
 		diseases = new ArrayList<>();
 		exams = new ArrayList<>();
 		drugs = new ArrayList<>();
+		activeDrugs = new ArrayList<>();
 	}
 
 	public static void sendAction(String action, String arg) {

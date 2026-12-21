@@ -47,6 +47,15 @@ public final class PhoneNetworking {
 			buf.writeBoolean(row.unlocked());
 		}
 
+		// 正在服用的药：药名、剂数、剩余、满效（状态页底部"正在服用"）
+		buf.writeInt(data.activeDrugs().size());
+		for (PhoneService.ActiveDrugRow row : data.activeDrugs()) {
+			buf.writeString(row.name());
+			buf.writeInt(row.dose());
+			buf.writeLong(row.remaining());
+			buf.writeLong(row.total());
+		}
+
 		ServerPlayNetworking.send(player, DATA_CHANNEL, buf);
 	}
 }

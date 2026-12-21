@@ -114,7 +114,7 @@ public class PhoneScreen extends Screen {
 		int listTop = top + 18;
 		int listBottom = py + PANEL_H - 24;
 
-		if (PhoneState.diseases.isEmpty()) {
+		if (PhoneState.diseases.isEmpty() && PhoneState.activeDrugs.isEmpty()) {
 			String line = ClientState.undetectedCount > 0
 					? "病历还是空的——但你不太对劲（" + ClientState.undetectedCount + " 项异常未查）"
 					: "目前没有确诊的精神或心理疾病。";
@@ -123,7 +123,10 @@ public class PhoneScreen extends Screen {
 			return;
 		}
 
-		int total = PhoneState.diseases.size() * rowH;
+		int drugHead = PhoneState.activeDrugs.isEmpty() ? 0 : 14;
+		int drugRows = PhoneState.activeDrugs.size() * 12;
+		int gap = (PhoneState.diseases.isEmpty() || PhoneState.activeDrugs.isEmpty()) ? 0 : 8;
+		int total = PhoneState.diseases.size() * rowH + gap + drugHead + drugRows;
 		clampScroll(total - (listBottom - listTop));
 
 		// 裁切：滚出面板的条目不许画到标题栏和页脚上
@@ -146,6 +149,22 @@ public class PhoneScreen extends Screen {
 						? "（无描述）" : row.description())});
 			}
 			y += rowH;
+		}
+
+		if (!PhoneState.activeDrugs.isEmpty()) {
+			y += PhoneState.diseases.isEmpty() ? 0 : 8;
+			context.drawTextWithShadow(this.textRenderer, Text.literal("正在服用"), px + 12, y, 0xFF8FA0AE);
+			y += 14;
+			for (PhoneState.ActiveDrugRow d : PhoneState.activeDrugs) {
+				boolean over = d.dose() >= 2;
+				String left = d.name() + "　×" + d.dose() + " 剂" + (over ? " 过量" : "");
+				context.drawTextWithShadow(this.textRenderer, Text.literal(left), px + 16, y,
+						over ? 0xFFE0725A : 0xFFDDDDDD);
+				String right = clock(d.remaining()) + " / " + clock(d.total());
+				context.drawTextWithShadow(this.textRenderer, Text.literal(right),
+						px + PANEL_W - 16 - this.textRenderer.getWidth(right), y, 0xFF8FA0AE);
+				y += 12;
+			}
 		}
 		context.disableScissor();
 		drawScrollbar(context, px, listTop, listBottom);
@@ -275,6 +294,12 @@ public class PhoneScreen extends Screen {
 		} else if (scroll > scrollMax) {
 			scroll = scrollMax;
 		}
+	}
+
+	/** tick 数转成人能看的“2:05” */
+	private static String clock(long ticks) {
+		long seconds = Math.max(0, ticks) / 20;
+		return String.format("%d:%02d", seconds / 60, seconds % 60);
 	}
 
 	/** 只在内容超出可视区时画一根细滚动条 */

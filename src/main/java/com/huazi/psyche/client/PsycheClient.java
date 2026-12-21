@@ -93,8 +93,14 @@ public class PsycheClient implements ClientModInitializer {
 						drugs.add(new PhoneState.DrugRow(buf.readString(), buf.readString(), buf.readString(),
 								buf.readInt(), buf.readBoolean()));
 					}
+					int activeCount = buf.readInt();
+					List<PhoneState.ActiveDrugRow> activeDrugs = new ArrayList<>(activeCount);
+					for (int i = 0; i < activeCount; i++) {
+						activeDrugs.add(new PhoneState.ActiveDrugRow(buf.readString(), buf.readInt(),
+								buf.readLong(), buf.readLong()));
+					}
 					client.execute(() -> {
-						PhoneState.update(balance, diseases, exams, drugs);
+						PhoneState.update(balance, diseases, exams, drugs, activeDrugs);
 						if (!(client.currentScreen instanceof PhoneScreen)) {
 							client.setScreen(new PhoneScreen());
 						}

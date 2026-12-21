@@ -5,7 +5,7 @@
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A)](https://www.minecraft.net/)
 [![Loader](https://img.shields.io/badge/Loader-Fabric-DBB69B)](https://fabricmc.net/)
 [![License](https://img.shields.io/badge/License-GPL--3.0-blue)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-0.8.12-orange)]()
+[![Version](https://img.shields.io/badge/Version-0.8.13-orange)]()
 
 > [!WARNING]
 > **代码由 AI 生成，只有作者一个人测过。**
@@ -58,7 +58,7 @@
 
 **药 · 手机**
 
-手机上三个页签：状态 / 检查 / 购药。首次进入自动获得手机，自带 1000 绿宝石，背包里的绿宝石可一键充值（1 颗 = 20）。
+手机上三个页签：状态 / 检查 / 购药。状态页底部列出**正在服用**的药、叠了几剂、还剩多久——只要在药效里就会显示，不用等到吃过量。首次进入自动获得手机，自带 1000 绿宝石，背包里的绿宝石可一键充值（1 颗 = 20）。
 
 | 药 | 价格 | 药效 |
 |---|---|---|
@@ -87,7 +87,7 @@
 ## 安装
 
 1. 装 **Fabric Loader**（0.16+）与 **Fabric API**（0.92+）
-2. 把 `psyche-0.8.12.jar` 放进 `.minecraft/mods`
+2. 把 `psyche-0.8.13.jar` 放进 `.minecraft/mods`
 3. 需要 **Java 17**
 
 ## 操作
